@@ -1,0 +1,338 @@
+{
+  "label": "final_v1_int8_160k_pf4096",
+  "timestamp": "2026-12-04 11:50:34",
+  "wall_s": 97.7,
+  "summary": {
+    "code_pass": 10,
+    "code_max": 10,
+    "iq_pass": 13,
+    "iq_max": 16,
+    "tool_pass": 6,
+    "tool_max": 6,
+    "json_pass": 4,
+    "json_max": 4,
+    "vision_pass": 3,
+    "vision_max": 3,
+    "lc_pass": 2,
+    "lc_max": 2,
+    "total_pass": 38,
+    "total_max": 41,
+    "loops_detected": 0
+  },
+  "code": [
+    {
+      "name": "lru_cache",
+      "pass": true,
+      "err": "",
+      "tokens": 147
+    },
+    {
+      "name": "topo_sort_cycle",
+      "pass": true,
+      "err": "",
+      "tokens": 197
+    },
+    {
+      "name": "regex_match",
+      "pass": true,
+      "err": "",
+      "tokens": 306
+    },
+    {
+      "name": "merge_intervals",
+      "pass": true,
+      "err": "",
+      "tokens": 120
+    },
+    {
+      "name": "expr_eval",
+      "pass": true,
+      "err": "",
+      "tokens": 617
+    },
+    {
+      "name": "dijkstra",
+      "pass": true,
+      "err": "",
+      "tokens": 193
+    },
+    {
+      "name": "median_stream",
+      "pass": true,
+      "err": "",
+      "tokens": 234
+    },
+    {
+      "name": "trie_delete",
+      "pass": true,
+      "err": "",
+      "tokens": 441
+    },
+    {
+      "name": "lca_bst_or_bt",
+      "pass": true,
+      "err": "",
+      "tokens": 262
+    },
+    {
+      "name": "token_bucket",
+      "pass": true,
+      "err": "",
+      "tokens": 148
+    }
+  ],
+  "iq": [
+    {
+      "name": "iq01_arith",
+      "effort": "none",
+      "pass": true,
+      "ans": "347 \u00d7 289 = 100283\n\n100283 \u2212 14285 = 85998\n\n**85998**",
+      "tokens": 46
+    },
+    {
+      "name": "iq02_mod",
+      "effort": "none",
+      "pass": true,
+      "ans": "7^2026 mod 13\n\nBy Fermat's little theorem, since 13 is prime and gcd(7,13)=1:\n7^",
+      "tokens": 227
+    },
+    {
+      "name": "iq03_comb",
+      "effort": "none",
+      "pass": true,
+      "ans": "**11!** / (4! \u00b7 4! \u00b7 2!) = 39916800 / (24 \u00b7 24 \u00b7 2) = **34650**",
+      "tokens": 47
+    },
+    {
+      "name": "iq04_gcd",
+      "effort": "none",
+      "pass": true,
+      "ans": "**23**",
+      "tokens": 5
+    },
+    {
+      "name": "iq05_prob",
+      "effort": "none",
+      "pass": true,
+      "ans": "# Finding P(at least one 6 | sum \u2265 9)\n\n## Step 1: Identify outcomes where sum \u2265 ",
+      "tokens": 367
+    },
+    {
+      "name": "iq06_logic_knights",
+      "effort": "none",
+      "pass": true,
+      "ans": "A=knight, B=knave",
+      "tokens": 9
+    },
+    {
+      "name": "iq07_bitops",
+      "effort": "none",
+      "pass": false,
+      "ans": "139",
+      "tokens": 4
+    },
+    {
+      "name": "iq08_series",
+      "effort": "none",
+      "pass": false,
+      "ans": "**3 + 6 + 9 + ... + 198** (divisible by 3): 66 terms, sum = 66 \u00d7 100.5 = 6633\n\n*",
+      "tokens": 167
+    },
+    {
+      "name": "iq09_sql_logic",
+      "effort": "none",
+      "pass": true,
+      "ans": "**2**\n\n- `COUNT(*)` counts all rows = **5**\n- `COUNT(x)` counts non-NULL values ",
+      "tokens": 57
+    },
+    {
+      "name": "iq10_clock",
+      "effort": "none",
+      "pass": true,
+      "ans": "130",
+      "tokens": 4
+    },
+    {
+      "name": "iq11_graph",
+      "effort": "none",
+      "pass": false,
+      "ans": "**9**\n\nBy Euler's formula for connected planar graphs: V \u2212 E + F = 2, so F = 2 \u2212",
+      "tokens": 41
+    },
+    {
+      "name": "iq12_trick",
+      "effort": "none",
+      "pass": true,
+      "ans": "9",
+      "tokens": 2
+    },
+    {
+      "name": "iq13_hard_dp",
+      "effort": "low",
+      "pass": true,
+      "ans": "For binary strings of length $n$ with no two consecutive 1s, the count is the Fi",
+      "tokens": 246
+    },
+    {
+      "name": "iq14_hard_num",
+      "effort": "low",
+      "pass": true,
+      "ans": "24",
+      "tokens": 33
+    },
+    {
+      "name": "iq15_hard_sys",
+      "effort": "low",
+      "pass": true,
+      "ans": "816",
+      "tokens": 149
+    },
+    {
+      "name": "iq16_hard_game",
+      "effort": "low",
+      "pass": true,
+      "ans": "In single elimination, every match eliminates exactly one player. To determine a",
+      "tokens": 50
+    }
+  ],
+  "tool": [
+    {
+      "name": "tool1_simple",
+      "pass": true,
+      "n_calls": 1
+    },
+    {
+      "name": "tool2_typed_array",
+      "pass": true,
+      "n_calls": 1
+    },
+    {
+      "name": "tool3_bool_arg",
+      "pass": true,
+      "n_calls": 1
+    },
+    {
+      "name": "tool4_parallel",
+      "pass": true,
+      "n_calls": 2
+    },
+    {
+      "name": "tool5_no_call",
+      "pass": true,
+      "n_calls": 0
+    },
+    {
+      "name": "tool6_followup",
+      "pass": true,
+      "n_calls": 0
+    }
+  ],
+  "json": [
+    {
+      "name": "json1_flat",
+      "pass": true
+    },
+    {
+      "name": "json2_nested",
+      "pass": true
+    },
+    {
+      "name": "json3_escape",
+      "pass": true
+    },
+    {
+      "name": "json4_computed",
+      "pass": true
+    }
+  ],
+  "vision": [
+    {
+      "name": "vis1_halves",
+      "pass": true,
+      "ttft_s": 0.346,
+      "ans": "The left half is red, and the right half is blue."
+    },
+    {
+      "name": "vis2_count3",
+      "pass": true,
+      "ttft_s": 0.345,
+      "ans": "3"
+    },
+    {
+      "name": "vis3_quadrants",
+      "pass": true,
+      "ttft_s": 0.306,
+      "ans": "Green, Yellow"
+    }
+  ],
+  "speed": {
+    "prose": {
+      "decode_tps": 254.53,
+      "ttft_s": 0.215,
+      "tokens": 512,
+      "max_12gram": 1,
+      "loop": false,
+      "sha16": "4cd14db74b10b261",
+      "mean_logprob_64": -0.181,
+      "text_head": "# GPU Memory Hierarchies and Their Governance of LLM Inference Throughput\n\n## Introduction\n\nThe throughput of Large Language Model (LLM) inference is fundamentally constrained by the interaction between model architecture and the physical m"
+    },
+    "code": {
+      "decode_tps": 295.1,
+      "ttft_s": 0.218,
+      "tokens": 512,
+      "max_12gram": 1,
+      "loop": false,
+      "sha16": "b88a0ee89989a258",
+      "mean_logprob_64": -0.2114,
+      "text_head": "```python\n\"\"\"\nasync_http_pool.py \u2014 Async HTTP connection pool with keep-alive, per-host limits,\ntimeouts, retries, and full type hints.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport asyncio\nimport enum\nimport logging\nimport ssl\nimport tim"
+    },
+    "json": {
+      "decode_tps": 346.15,
+      "ttft_s": 0.253,
+      "tokens": 512,
+      "max_12gram": 1,
+      "loop": false,
+      "sha16": "61eda3cc46353a25",
+      "mean_logprob_64": -0.0499,
+      "text_head": "```json\n[\n  {\n    \"id\": \"GPU-SRV-0001\",\n    \"rack\": \"RACK-A01\",\n    \"gpu_model\": \"NVIDIA A100-SXM4\",\n    \"vram_gb\": 80,\n    \"power_w\": 400,\n    \"temp_c\": 62,\n    \"status\": \"active\"\n  },\n  {\n    \"id\": \"GPU-SRV-0002\",\n    \"rack\": \"RACK-A01\",\n"
+    },
+    "agentic": {
+      "decode_tps": 260.77,
+      "ttft_s": 0.247,
+      "tokens": 512,
+      "max_12gram": 1,
+      "loop": false,
+      "sha16": "3c96a6c25a7ff55a",
+      "mean_logprob_64": -0.2688,
+      "text_head": "# Incident Runbook: Sudden P99 Latency Spikes (K8s + PostgreSQL + Redis)\n\n**Severity:** SEV-2 (Default) / SEV-1 (If user-facing errors > 1%)\n**Owner:** SRE Team\n**Goal:** Identify root cause and mitigate user impact within 15 minutes.\n\n---\n"
+    }
+  },
+  "long_context": [
+    {
+      "target_k": 64,
+      "prompt_tokens": 80463,
+      "cold_ttft_s": 19.37,
+      "cold_prefill_tps": 4154.8,
+      "cold_decode_tps": 276.4,
+      "needles_hit": 3,
+      "sum_ok": true,
+      "cached_ttft_s": 0.108,
+      "cached_followup_ok": true,
+      "reply1": "ALPHA=137, BETA=249, GAMMA=418, SUM=804",
+      "reply2": "281"
+    },
+    {
+      "target_k": 128,
+      "prompt_tokens": 162915,
+      "cold_ttft_s": 42.16,
+      "cold_prefill_tps": 3864.5,
+      "cold_decode_tps": 263.7,
+      "needles_hit": 3,
+      "sum_ok": true,
+      "cached_ttft_s": 0.151,
+      "cached_followup_ok": true,
+      "reply1": "ALPHA=137, BETA=249, GAMMA=418, SUM=804",
+      "reply2": "281"
+    }
+  ]
+}
