@@ -1,5 +1,7 @@
 # Qwen4-35B-A3B on 1× RTX 3090 (24 GB) — Wave 1 Reproducible Recipe & Benchmark Hub
 
+![NVIDIA RTX 3090 24 GB — Qwen4-35B-A3B Wave 1 Hero](assets/rtx3090-wave1-hero.png)
+
 > **Release:** `Wave 1` · **Date:** `2026-12-04` · **Model:** [`unsloth/Qwen4-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) (`UD-IQ4_XS`) + [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) · **Engine:** [`Niko1221/Strata`](https://github.com/Niko1221/Strata) (`v0.2.27` + PRs `#7927`, `#7929`, `#7936`, `#7916`)
 
 Reproducible build, model-packing, Docker launch, and deterministic evaluation recipe for running **Qwen4-35B-A3B** at **282–474 tok/s decode** and **4,155 tok/s cold prefill (80K)** with **192K `int8` KV cache**, **100% GPU-resident MoE experts (`10,240/10,240`)**, **CUDA DFlash2 speculative decoding**, and **CPU Vision (`0 MiB` VRAM)** on a **single 24 GB NVIDIA GeForce RTX 3090 (`sm_86`)** — with zero quantization degradation and full raw benchmark logs included.
