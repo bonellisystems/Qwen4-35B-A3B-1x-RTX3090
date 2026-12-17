@@ -1,0 +1,85 @@
+{
+  "model": "Qwen4-35B-A3B",
+  "engine": "Strata v0.2.33 SharedKV128K pf4096 b8",
+  "rungs": [
+    {
+      "label": "4K",
+      "target_tokens": 4096,
+      "needles_hit": 3,
+      "needles_total": 3,
+      "sum_ok": true,
+      "prompt_tokens": 4128,
+      "cached_tokens": 0,
+      "completion_tokens": 27,
+      "ttft_s": 1.0806,
+      "ttft_ms": 1080.6,
+      "wall_s": 1.1276,
+      "prefill_tps": 3820.1,
+      "decode_tps": 553.1,
+      "reply": "ALPHA=142, BETA=319, GAMMA=507, SUM=968"
+    },
+    {
+      "label": "8K",
+      "target_tokens": 8192,
+      "needles_hit": 3,
+      "needles_total": 3,
+      "sum_ok": true,
+      "prompt_tokens": 8148,
+      "cached_tokens": 0,
+      "completion_tokens": 28,
+      "ttft_s": 1.4764,
+      "ttft_ms": 1476.4,
+      "wall_s": 1.5363,
+      "prefill_tps": 5518.9,
+      "decode_tps": 450.6,
+      "reply": "ALPHA=218, BETA=463, GAMMA=629, SUM=1310"
+    },
+    {
+      "label": "16K",
+      "target_tokens": 16384,
+      "needles_hit": 3,
+      "needles_total": 3,
+      "sum_ok": true,
+      "prompt_tokens": 16363,
+      "cached_tokens": 0,
+      "completion_tokens": 28,
+      "ttft_s": 2.9546,
+      "ttft_ms": 2954.6,
+      "wall_s": 3.0198,
+      "prefill_tps": 5538.1,
+      "decode_tps": 414.3,
+      "reply": "ALPHA=305, BETA=512, GAMMA=744, SUM=1561"
+    },
+    {
+      "label": "31K",
+      "target_tokens": 31200,
+      "needles_hit": 3,
+      "needles_total": 3,
+      "sum_ok": true,
+      "prompt_tokens": 31051,
+      "cached_tokens": 0,
+      "completion_tokens": 27,
+      "ttft_s": 5.6413,
+      "ttft_ms": 5641.3,
+      "wall_s": 5.6993,
+      "prefill_tps": 5504.2,
+      "decode_tps": 448.6,
+      "reply": "ALPHA=137, BETA=249, GAMMA=418, SUM=804"
+    }
+  ],
+  "warm": [
+    {
+      "prompt_tokens": 31103,
+      "cached_tokens": 31077,
+      "completion_tokens": 4,
+      "ttft_s": 0.1004,
+      "ttft_ms": 100.4,
+      "wall_s": 0.1133,
+      "prefill_tps": 309931.4,
+      "decode_tps": 231.1,
+      "reply": "281",
+      "followup_ok": true,
+      "label": "31K_warm"
+    }
+  ]
+}
