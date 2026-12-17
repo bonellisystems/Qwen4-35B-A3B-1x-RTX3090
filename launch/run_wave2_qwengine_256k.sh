@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Wave 2 Track A — Solo / 256K / GPU Vision Speed King (qwengine v2.1 sm_86 opt2)
+# Wave 2.5 Track A — Solo / 256K / GPU Vision Speed King (qwengine v2.1 sm_86 opt8)
 # Usage: bash launch/run_wave2_qwengine_256k.sh /path/to/Qwen4-35B-A3B-NVFP4 [PORT] [CCX_CORES]
 MODEL_DIR="${1:?Pass path to Integral-Inference/Qwen4-35B-A3B-NVFP4}"
 PORT="${2:-8097}"
@@ -15,7 +15,7 @@ docker run -d \
   -p "${PORT}:${PORT}" \
   -v "${MODEL_DIR}:/models:ro" \
   -e QWENGINE_SUFFIX_CACHE=1 \
-  qwengine:v21-sm86-opt2 \
+  qwengine:v21-sm86-opt8 \
   taskset -c "${CCX_CORES}" /opt/qwengine/build-sm86/apps/qwengine-serve \
     --model-dir /models \
     --dflash-dir /models/dflash2 \
