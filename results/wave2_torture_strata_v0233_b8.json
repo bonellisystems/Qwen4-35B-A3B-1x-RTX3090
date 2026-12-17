@@ -1,0 +1,197 @@
+{
+  "url": "http://127.0.0.1:8095",
+  "model": "Qwen4-35B-A3B",
+  "determinism": {
+    "pass": true,
+    "greedy_bit_exact": true,
+    "mismatches": 0,
+    "bad_tokens_or_tag_leaks": 0,
+    "cases": [
+      {
+        "name": "math",
+        "exact": true,
+        "len": 4,
+        "h1": "31d8edb99534",
+        "h2": "31d8edb99534"
+      },
+      {
+        "name": "code",
+        "exact": true,
+        "len": 87,
+        "h1": "428748e672c2",
+        "h2": "428748e672c2"
+      },
+      {
+        "name": "json",
+        "exact": true,
+        "len": 35,
+        "h1": "c8118b11eec5",
+        "h2": "c8118b11eec5"
+      },
+      {
+        "name": "logic",
+        "exact": true,
+        "len": 86,
+        "h1": "c8bd39c2c1ec",
+        "h2": "c8bd39c2c1ec"
+      },
+      {
+        "name": "sql",
+        "exact": true,
+        "len": 117,
+        "h1": "09a5dfd269be",
+        "h2": "09a5dfd269be"
+      },
+      {
+        "name": "algo",
+        "exact": true,
+        "len": 62,
+        "h1": "05bd462ae325",
+        "h2": "05bd462ae325"
+      },
+      {
+        "name": "regex",
+        "exact": true,
+        "len": 237,
+        "h1": "abd29341106f",
+        "h2": "abd29341106f"
+      },
+      {
+        "name": "physics",
+        "exact": true,
+        "len": 390,
+        "h1": "d532a7b72c1c",
+        "h2": "d532a7b72c1c"
+      }
+    ]
+  },
+  "jagged_concurrency": [
+    {
+      "concurrency": 1,
+      "passed": 1,
+      "total": 1,
+      "contamination_or_fail": 0,
+      "wall_s": 0.189,
+      "agg_decode_tps": 95.2,
+      "total_in_tok": 75,
+      "total_out_tok": 18,
+      "ttft_p50_ms": 133.8,
+      "ttft_p95_ms": 133.8,
+      "ttft_p99_ms": 133.8,
+      "itl_p50_ms": 0.07,
+      "itl_p95_ms": 12.79,
+      "itl_p99_ms": 12.79
+    },
+    {
+      "concurrency": 3,
+      "passed": 3,
+      "total": 3,
+      "contamination_or_fail": 0,
+      "wall_s": 0.645,
+      "agg_decode_tps": 83.7,
+      "total_in_tok": 729,
+      "total_out_tok": 54,
+      "ttft_p50_ms": 267.9,
+      "ttft_p95_ms": 451.8,
+      "ttft_p99_ms": 451.8,
+      "itl_p50_ms": 8.5,
+      "itl_p95_ms": 31.49,
+      "itl_p99_ms": 355.05
+    },
+    {
+      "concurrency": 7,
+      "passed": 7,
+      "total": 7,
+      "contamination_or_fail": 0,
+      "wall_s": 1.904,
+      "agg_decode_tps": 66.2,
+      "total_in_tok": 3093,
+      "total_out_tok": 126,
+      "ttft_p50_ms": 561.3,
+      "ttft_p95_ms": 1734.6,
+      "ttft_p99_ms": 1734.6,
+      "itl_p50_ms": 12.46,
+      "itl_p95_ms": 187.15,
+      "itl_p99_ms": 839.07
+    },
+    {
+      "concurrency": 13,
+      "passed": 13,
+      "total": 13,
+      "contamination_or_fail": 0,
+      "wall_s": 3.807,
+      "agg_decode_tps": 65.7,
+      "total_in_tok": 7199,
+      "total_out_tok": 250,
+      "ttft_p50_ms": 985.5,
+      "ttft_p95_ms": 3582.3,
+      "ttft_p99_ms": 3582.3,
+      "itl_p50_ms": 15.24,
+      "itl_p95_ms": 178.29,
+      "itl_p99_ms": 777.36
+    },
+    {
+      "concurrency": 19,
+      "passed": 19,
+      "total": 19,
+      "contamination_or_fail": 0,
+      "wall_s": 5.665,
+      "agg_decode_tps": 65.3,
+      "total_in_tok": 10241,
+      "total_out_tok": 370,
+      "ttft_p50_ms": 2203.5,
+      "ttft_p95_ms": 5462.6,
+      "ttft_p99_ms": 5462.6,
+      "itl_p50_ms": 15.31,
+      "itl_p95_ms": 328.37,
+      "itl_p99_ms": 796.86
+    },
+    {
+      "concurrency": 32,
+      "passed": 32,
+      "total": 32,
+      "contamination_or_fail": 0,
+      "wall_s": 9.061,
+      "agg_decode_tps": 69.5,
+      "total_in_tok": 19020,
+      "total_out_tok": 630,
+      "ttft_p50_ms": 4496.9,
+      "ttft_p95_ms": 8581.2,
+      "ttft_p99_ms": 8718.4,
+      "itl_p50_ms": 14.57,
+      "itl_p95_ms": 503.99,
+      "itl_p99_ms": 606.05
+    }
+  ],
+  "chaos_swarm": {
+    "total": 10000,
+    "passed": 10000,
+    "http_5xx": 0,
+    "conn_errors": 0,
+    "auth_401_ok": 1000,
+    "bad_req_4xx_ok": 3960,
+    "rst_ok": 1000,
+    "valid_json_ok": 40,
+    "valid_chat_ok": 100,
+    "failures": [],
+    "wall_s": 23.39,
+    "pass": true
+  },
+  "post_chaos_alive": true,
+  "nvml": {
+    "n_samples": 84,
+    "temp_c_max": 68.8,
+    "temp_c_mean": 66.5,
+    "power_w_max": 355.7,
+    "power_w_mean": 290.4,
+    "sm_mhz_min": 1800,
+    "sm_mhz_max": 1800,
+    "mem_mhz_min": 5001,
+    "vram_mib_max": 24099,
+    "throttle_bitmasks_seen": [
+      "0x0000000000000001"
+    ],
+    "thermal_or_hw_throttle": []
+  },
+  "all_gates_pass": true
+}

@@ -25,14 +25,18 @@ import sys
 import time
 import urllib.request
 import zlib
-from collections import Counte
+from collections import Counter
 
 
 def post_chat(base_url, payload, timeout=600):
+    hdrs = {"Content-Type": "application/json"}
+    api_key = os.environ.get("API_KEY", "").strip()
+    if api_key:
+        hdrs["Authorization"] = f"Bearer {api_key}"
     req = urllib.request.Request(
         f"{base_url.rstrip('/')}/v1/chat/completions",
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
+        headers=hdrs,
     )
     t0 = time.perf_counter()
     if payload.get("stream"):
@@ -672,6 +676,7 @@ def main():
     ap.add_argument("--label", default="baseline")
     ap.add_argument("--out", required=True)
     ap.add_argument("--with-128k", action="store_true")
+    ap.add_argument("--lc-targets", default="")
     ap.add_argument("--compare", help="Optional baseline JSON to diff against")
     args = ap.parse_args()
 
@@ -745,7 +750,10 @@ def main():
         print(f"  Speed {k:10s}: {v['decode_tps']:6.2f} tok/s | ttft={v['ttft_s']:.3f}s | max12g={v['max_12gram']} | sha={v['sha16']} | lp64={v['mean_logprob_64']}")
 
     cold_nonce = hashlib.md5(f"{time.time()}-{args.label}".encode()).hexdigest()[:6]
-    lc_targets = [64, 128] if args.with_128k else [64]
+    if args.lc_targets:
+        lc_targets = [int(x) for x in args.lc_targets.split(",") if x.strip()]
+    else:
+        lc_targets = [64, 128] if args.with_128k else [64]
     lc_res = []
     for tk in lc_targets:
         lc = run_long_context(args.base, args.model, tk, cold_nonce=cold_nonce)

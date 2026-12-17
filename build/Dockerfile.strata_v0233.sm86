@@ -1,0 +1,64 @@
+ARG CUDA_IMAGE=nvidia/cuda:12.8.1-devel-ubuntu24.04
+ARG RUNTIME_BASE=ubuntu:24.04
+
+# ---- 1. Compile Strata v0.2.33 (q4_lite geometry, sm_86, STRATA_RTX30_CUDA=1) + strata-vision + key tests
+FROM ${CUDA_IMAGE} AS engine-build
+ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 PATH=/venv/bin:$PATH
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential ca-certificates git libgomp1 libatomic1 python3 python3-pip python3-venv unzip \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY . .
+ARG CUDA_ARCHITECTURES="86"
+RUN python3 -m venv /venv && /venv/bin/pip install --no-cache-dir -r terminal/requirements.txt -r terminal/requirements-build.txt
+RUN set -e; \
+    /venv/bin/cmake -G Ninja -S engine -B build -DCMAKE_BUILD_TYPE=Release \
+        -DSTRATA_ENABLE_CUDA=ON -DSTRATA_BUILD_TESTS=ON \
+        -DSTRATA_GEOMETRY=q4_lite \
+        -DSTRATA_EXPERIMENTAL_SM60=OFF -DSTRATA_BUILD_HY4=OFF -DSTRATA_BUILD_INKLING=OFF -DSTRATA_BUILD_LING32=OFF \
+        -DSTRATA_NATIVE_EXPERTS=ON -DSTRATA_PORTABLE=ON -DSTRATA_Q6K_EXPERTS=ON -DSTRATA_BUILD_HY4_FLASH=OFF \
+        "-DCMAKE_CUDA_ARCHITECTURES=86-real;86-virtual"; \
+    . tools/packaging/engine_targets.sh; targets=$(engine_targets /venv/bin/cmake build); \
+    /venv/bin/cmake --build build --target $targets dense_i8_tc_test vhead_bitplane_test prefill_fused_iq_test -j "$(nproc)"; \
+    /venv/bin/cmake -G Ninja -S terminal/tools/vision -B build-vision -DCMAKE_BUILD_TYPE=Release \
+        -DSTRATA_VISION_CUDA=ON -DSTRATA_PORTABLE=ON "-DCMAKE_CUDA_ARCHITECTURES=86-real;86-virtual"; \
+    /venv/bin/cmake --build build-vision --target strata-vision -j "$(nproc)"
+
+RUN set -e; \
+    mkdir -p /stage /stage/tests; \
+    cp build/strata /stage/; \
+    [ -f build/libstrata_kq.so ] && cp build/libstrata_kq.so /stage/ || true; \
+    [ -f build-vision/bin/strata-vision ] && cp build-vision/bin/strata-vision /stage/ || true; \
+    for t in dense_i8_tc_test vhead_bitplane_test prefill_fused_iq_test; do \
+      [ -f "build/$t" ] && cp "build/$t" /stage/tests/ || true; \
+    done; \
+    python3 tools/packaging/collect_libs.py --binary build/strata --search /usr/local/cuda/lib64 --out /stage --also 'libcublasLt.so*'
+
+# ---- 2. Package Strata terminal & OpenAI/Anthropic API serve
+FROM ${RUNTIME_BASE} AS terminal
+ARG STRATA_COMMIT=4f07a6b1
+ENV STRATA_BUILD_COMMIT=${STRATA_COMMIT}
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends python3 ca-certificates git && rm -rf /var/lib/apt/lists/*
+COPY . /src/
+RUN python3 /src/tools/packaging/package_terminal.py --out /out --cache /cache \
+ && mkdir -p /opt/strata \
+ && tar -xzf /out/strata-terminal-*-linux-x86_64.tar.gz -C /opt/strata \
+ && mv /opt/strata/strata-terminal-* /opt/strata/terminal \
+ && /opt/strata/terminal/bin/strata --version
+RUN test -f /opt/strata/terminal/third_party/strata-gguf-py/gguf/__init__.py
+
+# ---- 3. Minimal CUDA runtime image (with test binaries + util-linux for taskset CCX pinning)
+FROM ${RUNTIME_BASE}
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        tini ca-certificates libgomp1 libatomic1 libnuma1 zlib1g python3 util-linux \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/*
+COPY --from=terminal /opt/strata/terminal /opt/strata/terminal
+COPY --from=engine-build /stage/ /opt/strata/engine/
+ENV PATH=/opt/strata/engine:/opt/strata/terminal/bin:$PATH \
+    LD_LIBRARY_PATH=/opt/strata/engine \
+    LANG=C.UTF-8 PYTHONUNBUFFERED=1 PYTHONNOUSERSITE=1 \
+    NVIDIA_VISIBLE_DEVICES=all NVIDIA_DRIVER_CAPABILITIES=compute,utility
+EXPOSE 8095
+ENTRYPOINT ["/usr/bin/tini", "--"]
